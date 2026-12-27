@@ -15,6 +15,8 @@
  *     Numa maquina em que o WSL e o padrao de proposito, ele continua.
  *     --set-default troca mesmo assim.
  * Perfil com "_requires" so entra se o arquivo indicado existir (ex.: Git Bash).
+ * Perfil com "startingDirectory" que nao existe nesta maquina entra sem essa
+ * chave (vale o padrao de defaults).
  * Antes de gravar, copia o settings.json para settings.json.bak-<data>.
  *
  * Comentarios do settings.json do Terminal (JSONC) nao sobrevivem a regravacao;
@@ -98,10 +100,21 @@ function readSource() {
   return JSON.parse(fs.readFileSync(SOURCE, 'utf8'));
 }
 
-function wantedProfiles(source) {
+function expandEnv(value) {
+  return value.replace(/%([^%]+)%/g, (match, name) => process.env[name] || match);
+}
+
+function withoutMissingDirectory(profile, notes) {
+  const { startingDirectory, ...rest } = profile;
+  if (!startingDirectory || fs.existsSync(expandEnv(startingDirectory))) return profile;
+  notes.push('perfil "' + profile.name + '": pasta inicial ' + startingDirectory + ' nao existe aqui; ignorada');
+  return rest;
+}
+
+function wantedProfiles(source, notes) {
   return source.profiles
     .filter(p => !p._requires || fs.existsSync(p._requires))
-    .map(({ _requires, ...p }) => p);
+    .map(({ _requires, ...p }) => withoutMissingDirectory(p, notes));
 }
 
 function isWslProfile(p) {
@@ -158,7 +171,7 @@ function merge(current, source, opts) {
   const defaults = { ...(profiles.defaults || {}), ...source.defaults };
   if (JSON.stringify(defaults) !== JSON.stringify(profiles.defaults || {})) log.push('profiles.defaults');
   profiles.defaults = defaults;
-  profiles.list = upsertProfiles(profiles.list || [], wantedProfiles(source), log);
+  profiles.list = upsertProfiles(profiles.list || [], wantedProfiles(source, notes), log);
   next.profiles = profiles;
 
   // defaultProfile pode ser guid ou nome. Se nao esta na lista, e um perfil

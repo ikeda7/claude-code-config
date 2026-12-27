@@ -47,6 +47,12 @@ Uso está no README ("Windows Terminal").
 - **WSL continua padrão onde já é:** no note do serviço, o WSL fica reservado a
   outro projeto e o Ubuntu é o padrão de propósito. O script não troca isso
   sem `--set-default`.
+- **Pasta inicial do Claude Code (2026-12-27):** `%USERPROFILE%\Desktop\projects`.
+  Aberto direto na pasta de usuário, o Claude Code guarda o trust só para a
+  sessão e pergunta de novo a cada início; não há opção para mudar isso
+  (<https://code.claude.com/docs/en/security.md>). Numa subpasta, o aceite fica
+  salvo. A memória automática e o `/resume` são por pasta: ao trocar a pasta
+  inicial, copie `~/.claude/projects/<pasta antiga>/memory` para a nova.
 - **Fora do escopo, de propósito:** PowerShell 7, Nerd Font e perfil do pwsh
   (aliases `ccc`, `ccr` etc.), que foram testados no note do serviço. O padrão é
   o do PC pessoal: `cmd` + Cascadia Code, que vem com o Windows 11. A status
