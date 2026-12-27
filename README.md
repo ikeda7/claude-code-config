@@ -164,6 +164,9 @@ node $env:USERPROFILE\.claude\scripts\sync\apply-terminal.js             # aplic
 
 - Perfil **Claude Code** (abre `cmd /k claude`, aba laranja, ícone 🤖) como
   padrão, e perfil **Git Bash** quando o Git está em `C:\Program Files\Git`.
+- O **Claude Code** abre em `%USERPROFILE%\Desktop\projects`, não na pasta de
+  usuário, para o trust ficar salvo (motivo em `docs/config-detalhes.md`). Se a
+  pasta não existe na máquina, o script avisa e deixa a pasta padrão.
 - Em todos os perfis: Cascadia Code 11, One Half Dark, cursor em barra,
   50 mil linhas de histórico, opacidade 97, sino pisca a barra de tarefas.
 - Copiar ao selecionar, colar várias linhas sem aviso, janela 140×38.

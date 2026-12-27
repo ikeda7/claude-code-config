@@ -35,6 +35,7 @@
             "guid": "{8f3c1a52-6b1e-4c7d-9a2e-c1a0de000001}",
             "name": "Claude Code",
             "commandline": "%SystemRoot%\\System32\\cmd.exe /k claude",
+            "startingDirectory": "%USERPROFILE%\\Desktop\\projects",
             "icon": "🤖",
             "tabTitle": "Claude Code",
             "suppressApplicationTitle": true,
