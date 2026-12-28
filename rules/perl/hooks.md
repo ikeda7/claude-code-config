@@ -8,7 +8,7 @@ paths:
 ---
 # Perl Hooks
 
-> This file extends [common/hooks.md](../common/hooks.md) with Perl-specific content.
+> This file covers Perl-specific content.
 
 ## PostToolUse Hooks
 

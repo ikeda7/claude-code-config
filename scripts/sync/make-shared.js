@@ -28,6 +28,7 @@ const PORTABLE = [
   'effortLevel',
   'enabledPlugins',
   'extraKnownMarketplaces',
+  'syncClaudeAiPlugins',
   'autoUpdatesChannel',
   'statusLine',
 ];

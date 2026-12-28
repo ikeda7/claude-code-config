@@ -95,6 +95,33 @@ Revisão geral pedida pelo usuário. Medido no PC pessoal:
   e no fim da sessão.
 - **MCP redundantes:** ver a seção "MCP servers".
 
+## Contexto enxuto (2026-12-27)
+
+Uma auditoria mediu o que entra em toda sessão antes do primeiro pedido e o que
+teve uso real nas transcrições de 2026-11-14 a 2026-12-27.
+
+- **`CLAUDE.md`:** o inventário e os comandos de sync saíram; estão no README. Só
+  servem ao mexer neste repo e entravam em todo projeto e em todo subagent.
+- **Regras em conflito:** `testing.md` e `code-review.md` pediam TDD, 80% e revisão
+  "sempre", e a tabela do `fluxo-padrao.md` dispensa em tarefa trivial. A tabela
+  vence, e as duas regras dizem isso no topo.
+- **Removidos:** `rules/common/hooks.md` (citava `TodoWrite` e uma chave
+  `allowedTools` antiga) e `rules/common/patterns.md` (genérico, e pedia agents em
+  paralelo contra o `agents.md`). As regras por linguagem têm os seus próprios.
+- **Arquivados por duplicarem o `pr-review-toolkit`:** agents `code-simplifier`,
+  `comment-analyzer`, `pr-test-analyzer`, `silent-failure-hunter` e
+  `type-design-analyzer`, e o command `review-pr`.
+- **Arquivados por nunca terem gerado nada:** skills `continuous-learning` e
+  `continuous-learning-v2`, commands `instinct-status`, `evolve` e `promote`. Os hooks
+  `stop:evaluate-session` e `post:observe:continuous-learning`, que só serviam a
+  eles, foram desligados; o segundo ainda rodava em toda ferramenta pelo
+  `posttooluse-dispatcher.js`. O `resolve-ecc-root.js`, que usava essa skill para
+  reconhecer a raiz, passou a usar a `fluxo`. O `/learn` ficou.
+- **`syncClaudeAiPlugins: false`:** os plugins da conta claude.ai (`engineering`,
+  `design`, `data`, `cowork-plugin-management`) entravam no terminal com MCPs sem
+  login e a falha do Asana, e mudavam conforme a conta. Eles continuam valendo no
+  claude.ai. Para religar no terminal, use `true`. Na nuvem a chave não é aplicada.
+
 ## Fluxo padrão (2026-10-28)
 
 Pedido do usuário: um fluxo único, igual em todo projeto, que use tudo o que
@@ -119,8 +146,7 @@ está instalado e o que o Claude Code oferece nativamente.
 - Arquivados por duplicarem o `fluxo`: skills `orch-pipeline`,
   `orch-add-feature`, `orch-change-feature`, `orch-fix-defect`,
   `orch-refine-code`; commands `orch-*`, `prp-plan`, `prp-implement`, `prp-pr`,
-  `feature-dev`. A skill `continuous-learning` (v1) ficou porque o hook
-  `evaluate-session.js` lê o `config.json` dela.
+  `feature-dev`.
 - `plan` e `code-review` do ECC têm o nome de comandos nativos. A doc oficial
   (skills, "Resolve skills that share a name") diz que o do usuário substitui o
   nativo mas não os aliases: `/plan` e `/code-review` abrem os do ECC, o modo
@@ -183,7 +209,7 @@ literal a substituir.
 |---|---|---|
 | `ECC_HOOK_PROFILE` | `standard` | Perfil padrão. Ativa format/typecheck no `Stop`, check de `console.log`, tracking de custo e sessão |
 | `ECC_GATEGUARD` | `off` | **Desliga o GateGuard** (ver abaixo) |
-| `ECC_DISABLED_HOOKS` | `pre:bash:auto-tmux-dev`, `post:bash:command-log-audit`, `post:bash:command-log-cost` | Desliga o `auto-tmux-dev` e o log de comandos (ver abaixo) |
+| `ECC_DISABLED_HOOKS` | `pre:bash:auto-tmux-dev`, `post:bash:command-log-audit`, `post:bash:command-log-cost`, `stop:evaluate-session`, `post:observe:continuous-learning` | Desliga o `auto-tmux-dev`, o log de comandos e o aprendizado por observação (ver abaixo e "Contexto enxuto") |
 | `ECC_SESSION_START_CONTEXT` | `off` | Não injeta resumo da sessão anterior, instincts e learned skills no início (até 8 KB). A memória entre sessões fica com o `claude-mem`; o hook ainda grava as sessões. Para religar, remova a variável |
 
 Outro controle disponível, não usado no momento:
@@ -335,7 +361,7 @@ Estado anterior de `settings.json` e `.claude.json`:
 ## Sincronização entre máquinas
 
 A conta do VS Code / claude.ai **não** replica `~/.claude/`. A sincronização é
-feita por git: este diretório é um repositório. Ver [README.md](README.md).
+feita por git: este diretório é um repositório. Ver [README.md](../README.md).
 
 - `settings.shared.json` — parte portátil da config (hooks, env, model,
   plugins). **Versionado.**

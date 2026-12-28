@@ -222,7 +222,7 @@
   "env": {
     "ECC_GATEGUARD": "off",
     "ECC_HOOK_PROFILE": "standard",
-    "ECC_DISABLED_HOOKS": "pre:bash:auto-tmux-dev,post:bash:command-log-audit,post:bash:command-log-cost",
+    "ECC_DISABLED_HOOKS": "pre:bash:auto-tmux-dev,post:bash:command-log-audit,post:bash:command-log-cost,stop:evaluate-session,post:observe:continuous-learning",
     "ECC_SESSION_START_CONTEXT": "off"
   },
   "model": "opus",
@@ -284,6 +284,7 @@
       }
     }
   },
+  "syncClaudeAiPlugins": false,
   "autoUpdatesChannel": "latest",
   "statusLine": {
     "type": "command",

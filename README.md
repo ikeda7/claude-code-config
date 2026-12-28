@@ -12,11 +12,11 @@ agente, com as mesmas regras, os mesmos comandos e os mesmos automatismos.
 
 | Diretório | Qtd | O que é |
 |---|---|---|
-| `agents/` | 25 | Subagents das stacks em uso (Java/Spring, Angular/TS, Flutter) e transversais |
-| `commands/` | 34 | Slash commands (`/plan`, `/pr`, `/setup-github`, …) |
-| `skills/` | 48 | Conhecimento sob demanda, carregado quando a tarefa casa; `fluxo` é o fluxo padrão |
-| `archive/` | 242 skills · 43 agents · 61 commands | Fora das stacks em uso; **não carregam**. Para reativar, mova de volta para `skills/`, `agents/` ou `commands/` |
-| `rules/` | 124 | Regras: `common/` sempre ativo, 21 linguagens sob demanda |
+| `agents/` | 20 | Subagents das stacks em uso (Java/Spring, Angular/TS, Flutter) e transversais |
+| `commands/` | 30 | Slash commands (`/plan`, `/pr`, `/setup-github`, …) |
+| `skills/` | 46 | Conhecimento sob demanda, carregado quando a tarefa casa; `fluxo` é o fluxo padrão |
+| `archive/` | 244 skills · 48 agents · 65 commands | Fora das stacks em uso; **não carregam**. Para reativar, mova de volta para `skills/`, `agents/` ou `commands/` |
+| `rules/` | 122 | Regras: `common/` sempre ativo, 21 linguagens sob demanda |
 | `scripts/` | 274 | Implementação dos hooks e utilitários de sync |
 | `prompts/` | 1 | Roteiros reutilizáveis meus |
 | `docs/` | 3 | `manual.md` (**como usar tudo**: o que é automático, o que acionar, atalhos, problemas comuns), `config-detalhes.md` (detalhes e histórico da config) e `rules-guide.md` (guia de instalação das regras do toolkit original) |
@@ -24,15 +24,15 @@ agente, com as mesmas regras, os mesmos comandos e os mesmos automatismos.
 | `terminal/` | 1 | `windows-terminal.json`: o Windows Terminal padrão (ver "Windows Terminal" abaixo) |
 | `mcp-configs/` | 1 | Catálogo de MCP servers (referência, não ativo) |
 
-Resumo em [CLAUDE.md](CLAUDE.md), que é o arquivo que o próprio
-Claude Code lê no início de toda sessão.
+O [CLAUDE.md](CLAUDE.md) é lido no início de toda sessão, então só tem o que
+muda o trabalho em qualquer projeto; o inventário fica só aqui.
 
 ## O que é carregado automaticamente
 
 Só isto entra no contexto em toda sessão, de todo projeto:
 
 - `CLAUDE.md`
-- `rules/common/*.md` — 12 regras, incluindo o fluxo GitFlow e a documentação
+- `rules/common/*.md` — 10 regras, incluindo o fluxo GitFlow e a documentação
   viva (`deploy-vercel.md` tem `paths:` e só entra em projeto com `vercel.json`)
 - **o nome e a descrição de cada skill, agent e command** instalado — por isso
   o que não é das stacks em uso fica em `archive/` (ver abaixo)
@@ -283,8 +283,8 @@ desenvolvimento em texto claro. Num repositório git isso viraria permanente no
 histórico.
 
 O que sincroniza é **`settings.shared.json`**: apenas `hooks`, `env`, `model`,
-`effortLevel`, `enabledPlugins`, `extraKnownMarketplaces`, `autoUpdatesChannel`
-e `statusLine`. O gerador (`scripts/sync/make-shared.js`) roda uma
+`effortLevel`, `enabledPlugins`, `extraKnownMarketplaces`,
+`syncClaudeAiPlugins`, `autoUpdatesChannel` e `statusLine`. O gerador (`scripts/sync/make-shared.js`) roda uma
 varredura de segredos e **aborta sem escrever** se encontrar padrão de senha,
 API key, PAT do GitHub ou chave privada.
 

@@ -44,17 +44,17 @@ em [`skills/fluxo/catalogo.md`](../skills/fluxo/catalogo.md).
 
 | O quê | Efeito |
 |---|---|
-| `CLAUDE.md` (este repo) | Índice do ambiente e suas preferências: merge sem perguntar, usar as ferramentas instaladas |
-| `rules/common/fluxo-padrao.md` | Classificar tipo e tamanho, seguir as fases, só pedir aprovação de plano grande |
+| `CLAUDE.md` (este repo) | Stacks, regras por linguagem e suas preferências: merge sem perguntar, usar as ferramentas instaladas |
+| `rules/common/fluxo-padrao.md` | Classificar tipo e tamanho, seguir as fases (a tabela dele vence as outras regras), só pedir aprovação de plano grande |
 | `rules/common/gitflow-padrao.md` | Nunca commitar em `main`/`master`/`develop`; branch `feat/`, `fix/`, `chore/`...; Conventional Commits |
 | `rules/common/documentacao-viva.md` | Doc atualizada no mesmo PR, ou dizer por que não muda |
-| `rules/common/testing.md` | TDD e cobertura de 80% |
-| `rules/common/coding-style.md`, `patterns.md` | Imutabilidade, KISS/DRY/YAGNI, arquivos pequenos, validação de entrada |
+| `rules/common/testing.md` | TDD e cobertura de 80%, de tarefa pequena para cima |
+| `rules/common/coding-style.md` | Imutabilidade, KISS/DRY/YAGNI, arquivos pequenos, validação de entrada |
 | `rules/common/security.md` | Checklist de segurança antes de commit; parar e revisar se achar problema |
 | `rules/common/code-review.md` | Quando e como revisar, níveis de severidade |
 | `rules/common/agents.md` | Só delegar a subagent quando compensa o custo |
 | `rules/common/performance.md` | Modelo, esforço e contexto: subir só quando a tarefa pede |
-| `rules/common/git-workflow.md`, `hooks.md` | Formato de commit e de PR; tipos de hook |
+| `rules/common/git-workflow.md` | Formato de commit e de PR |
 | Nome e descrição de cada skill, agent e command | É assim que o agente sabe que eles existem |
 
 ### 2.2 Entra sozinho quando a tarefa casa
@@ -93,7 +93,7 @@ Perfil `standard`. Os que mudam o comportamento:
 Hooks só de registro (não mudam nada): captura de
 eventos de governança (segredo detectado etc.), métricas de uso de
 ferramentas e skills, custo por sessão em `~/.claude/metrics/costs.jsonl`,
-gravação da sessão e observação para aprendizado contínuo.
+e gravação da sessão.
 
 Desligados ou removidos de propósito: `gateguard-fact-force` (pedia justificativa a cada
 primeiro Bash/Edit), `governance-capture` e `observe-runner` (rodavam a cada
@@ -229,7 +229,6 @@ escolhe a ferramenta. Os comandos servem para forçar uma ferramenta específica
 |---|---|
 | Que o agente nunca mais faça X | `/hookify <descrição>` (vira hook que bloqueia). O plugin está desligado: ligue antes em `/plugin` |
 | Transformar um padrão da sessão em skill | `/learn` |
-| Ver o que ele aprendeu sozinho | `/instinct-status`, depois `/evolve` e `/promote` |
 | Melhorar o `CLAUDE.md` do projeto | `/claude-md-management:revise-claude-md` |
 | Menos pedidos de permissão | `/fewer-permission-prompts` |
 | Relatório dos meus hábitos de uso | `/insights` |

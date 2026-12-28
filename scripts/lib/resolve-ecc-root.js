@@ -27,7 +27,7 @@ const PLUGIN_ROOT_SEGMENTS = [
 // ships in every ECC root and is exactly what the failing skill commands need.
 // If that skill is ever renamed, move this sentinel with it.
 const DEFAULT_SCRIPT_PROBE = path.join('scripts', 'lib', 'utils.js');
-const DEFAULT_SKILL_PROBE = path.join('skills', 'continuous-learning-v2');
+const DEFAULT_SKILL_PROBE = path.join('skills', 'fluxo');
 
 /**
  * Resolve the ECC source root directory.

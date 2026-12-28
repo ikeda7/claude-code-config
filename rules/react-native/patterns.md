@@ -5,7 +5,7 @@ paths:
 ---
 # React Native / Expo Patterns
 
-> This file extends [common/patterns.md](../common/patterns.md) with React Native / Expo specific patterns.
+> This file covers React Native / Expo specific patterns.
 > Note: Do NOT install the `web/` ruleset in a React Native project — those patterns assume the DOM (e.g. URL-as-state) and do not apply here.
 
 ## Navigation (Expo Router)

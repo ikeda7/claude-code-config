@@ -56,8 +56,6 @@ Duplicatas têm uma escolha **principal**; a outra fica como alternativa.
 | `web-design-guidelines` | 6 | UI antes do PR |
 | `living-docs-governance` | 7 | Organizar/adotar estrutura de `docs/` |
 | `github-ops` | 8 | Issues, PRs, CI, releases |
-| `continuous-learning-v2` | 9 | Instintos aprendidos por sessão |
-| `continuous-learning` | F | v1 obsoleta; fica só porque o hook `evaluate-session.js` lê o `config.json` dela |
 | `strategic-compact` | T | `/compact` em fronteira de fase |
 | `context-budget` | T | Auditar o que pesa no contexto |
 | `token-budget-advisor` | T | Escolher profundidade da resposta pelo custo |
@@ -78,7 +76,6 @@ Duplicatas têm uma escolha **principal**; a outra fica como alternativa.
 | `java-build-resolver` | 4 | Maven/Gradle quebrado |
 | `dart-build-resolver` | 4 | Flutter/Dart quebrado |
 | `e2e-runner` | 5 | Rodar e manter E2E |
-| `pr-test-analyzer` | 5, 6 | Qualidade e lacunas dos testes do PR |
 | `code-reviewer` | 6 | Revisão genérica |
 | `java-reviewer` | 6 | Revisão Java/Spring |
 | `typescript-reviewer` | 6 | Revisão TS/Angular |
@@ -87,10 +84,6 @@ Duplicatas têm uma escolha **principal**; a outra fica como alternativa.
 | `database-reviewer` | 6 | SQL, schema, índices |
 | `performance-optimizer` | 6 | Gargalo ou regressão de desempenho |
 | `a11y-architect` | 2, 6 | Acessibilidade web e nativa |
-| `silent-failure-hunter` | 4, 6 | Erros engolidos, fallback ruim |
-| `type-design-analyzer` | 6 | Tipos novos: invariantes e encapsulamento |
-| `comment-analyzer` | 6 | Comentários desatualizados ou enganosos |
-| `code-simplifier` | 6 | Simplificar depois de verde |
 | `refactor-cleaner` | 6 | Código morto |
 | `doc-updater` | 7 | Atualizar docs em lote |
 
@@ -117,7 +110,6 @@ Duplicatas têm uma escolha **principal**; a outra fica como alternativa.
 | `quality-gate` | 5 | Formatação de um arquivo (o hook já roda) |
 | `checkpoint` | 5 | Marco de verificação nomeado; para desfazer, prefira `/rewind` |
 | `code-review` | 6 | Revisão ECC local ou de PR (ver colisão abaixo) |
-| `review-pr` | 6 | Revisão de PR com agents especializados |
 | `flutter-review` | 6 | Revisão Flutter |
 | `refactor-clean` | 6 | Remover código morto com verificação |
 | `security-scan` | T | AgentShield na config |
@@ -125,9 +117,6 @@ Duplicatas têm uma escolha **principal**; a outra fica como alternativa.
 | `pr` | 8 | **Principal** para abrir PR |
 | `setup-github` | 1, 8 | Roadmap, issues, board, proteção de branch |
 | `learn` | 9 | Extrair padrão da sessão |
-| `instinct-status` | 9 | Ver instintos |
-| `evolve` | 9 | Evoluir instintos em skills |
-| `promote` | 9 | Instinto de projeto para global |
 | `save-session` | T | Salvar estado para outra máquina |
 | `resume-session` | T | Retomar estado salvo |
 | `cost-report` | T | Relatório de custo do ECC |
@@ -148,7 +137,7 @@ nativo, mas não os aliases dele**. Então:
 | Plugin | O que traz | Fase |
 |---|---|---|
 | `superpowers` | `brainstorming` (2), `systematic-debugging` (4), `verification-before-completion` (5), `receiving-code-review` (6), `using-git-worktrees` (3), `finishing-a-development-branch` (8). Fora do fluxo: `writing-plans`/`executing-plans` (usamos `planner` e modo plano), `subagent-driven-development` e `dispatching-parallel-agents` (delegação segue `agents.md`), `test-driven-development` (usamos o TDD da stack), `requesting-code-review` (usamos os reviewers) | 2-8 |
-| `pr-review-toolkit` | `/pr-review-toolkit:review-pr` com 6 agents de revisão | 6 |
+| `pr-review-toolkit` | `/pr-review-toolkit:review-pr` com 6 agents de revisão (`code-reviewer`, `pr-test-analyzer`, `silent-failure-hunter`, `type-design-analyzer`, `comment-analyzer`, `code-simplifier`), chamados com o prefixo `pr-review-toolkit:`. As cópias locais foram para `archive/` em 2026-12-27 | 6 |
 | `commit-commands` | `/commit-commands:commit`, `:commit-push-pr`, `:clean_gone` | 8 |
 | `claude-security` | `/claude-security`: varredura antes de PR sensível | 6 |
 | `security-guidance` | Hook que avisa padrões inseguros durante a escrita | 4 (passivo) |

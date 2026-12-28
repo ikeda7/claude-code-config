@@ -83,7 +83,7 @@ está em [catalogo.md](catalogo.md).
 - Grande, com tarefas independentes: agent `tdd-guide` por fatia só se a fatia
   não couber no contexto principal (`agents.md`).
 - Bug difícil: `systematic-debugging` (superpowers): reproduzir, isolar,
-  hipótese, prova. `silent-failure-hunter` quando o sintoma é "nada acontece".
+  hipótese, prova. `pr-review-toolkit:silent-failure-hunter` quando o sintoma é "nada acontece".
 - Mudança mecânica em muitos arquivos: `/batch` (nativo, um worktree por
   unidade) ou um workflow dinâmico ("use um workflow" / `ultracode`).
 - Meta verificável e longa ("todos os testes passam"): `/goal <condição>`.
@@ -108,7 +108,8 @@ está em [catalogo.md](catalogo.md).
 - PR médio/grande: `/pr-review-toolkit:review-pr` (testes, erros silenciosos,
   tipos, comentários, simplificação em paralelo). Os agents dele também
   existem soltos: `pr-test-analyzer`, `silent-failure-hunter`,
-  `type-design-analyzer`, `comment-analyzer`, `code-simplifier`.
+  `type-design-analyzer`, `comment-analyzer`, `code-simplifier` (prefixo
+  `pr-review-toolkit:`).
 - Revisão nativa de bugs no diff: `/review` (alias do `/code-review` nativo,
   com nível `low`..`max` e `--fix`). Crítico ou grande: `/ultrareview` (nuvem,
   multiagente, custa mais).
@@ -146,8 +147,7 @@ está em [catalogo.md](catalogo.md).
 ### 9. Aprender (fim de tarefa relevante)
 
 - Erro repetido do agente: regra no `CLAUDE.md` (`/claude-md-management:revise-claude-md`) ou hook que bloqueia (`/hookify`, plugin desligado por padrão).
-- Padrão reutilizável: `/learn`; instintos com `continuous-learning-v2`
-  (`/instinct-status`, `/evolve`, `/promote`).
+- Padrão reutilizável: `/learn`.
 - Pausar para continuar em outra máquina: `/save-session` e
   `/resume-session`. Na mesma máquina, `/resume` nativo basta.
 
