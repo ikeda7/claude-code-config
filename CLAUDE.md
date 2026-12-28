@@ -25,7 +25,7 @@ onde a config nasceu; nas outras, confira versões antes de presumir.
 | `commands/` | 34 | Slash commands |
 | `skills/` | 48 | Skills em subdiretórios com `SKILL.md`, incluindo `fluxo` (o fluxo padrão) |
 | `rules/` | 124 | Regras em 22 subdiretórios (`common/` + 21 linguagens) |
-| `scripts/` | 271 | Utilitários Node.js, implementação dos hooks e sync |
+| `scripts/` | 274 | Utilitários Node.js, implementação dos hooks e sync |
 | `prompts/` | 1 | Roteiros reutilizáveis do usuário (ex.: `setup-roadmap-github.md`, usado por `/setup-github`) |
 | `contexts/` | 3 | Arquivos de contexto (referência manual, não carregam sozinhos) |
 | `terminal/` | 1 | `windows-terminal.json`: o Windows Terminal padrão, aplicado por `apply-terminal.js` |
@@ -151,7 +151,7 @@ histórico de decisões: [docs/config-detalhes.md](docs/config-detalhes.md).
   corrija o código, não afrouxe a regra.
 - **`docs-sync-check`** (repo com `docs/`): bloqueia o `Stop` uma vez se houve
   código alterado sem doc alterada. Atualize a doc ou justifique.
-- Desligados: `auto-tmux-dev` (`ECC_DISABLED_HOOKS`) e a injeção de contexto no
+- Desligados: `auto-tmux-dev` e o log de comandos Bash (`ECC_DISABLED_HOOKS`), e a injeção de contexto no
   início da sessão (`ECC_SESSION_START_CONTEXT=off`; a memória entre sessões é do
   `claude-mem`). Removidos do `settings.shared.json` em 2026-10-29 por rodarem um
   Node a cada ferramenta sem efeito: `gateguard-fact-force`, `governance-capture`

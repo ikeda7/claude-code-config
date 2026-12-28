@@ -17,7 +17,7 @@ agente, com as mesmas regras, os mesmos comandos e os mesmos automatismos.
 | `skills/` | 48 | Conhecimento sob demanda, carregado quando a tarefa casa; `fluxo` é o fluxo padrão |
 | `archive/` | 242 skills · 43 agents · 61 commands | Fora das stacks em uso; **não carregam**. Para reativar, mova de volta para `skills/`, `agents/` ou `commands/` |
 | `rules/` | 124 | Regras: `common/` sempre ativo, 21 linguagens sob demanda |
-| `scripts/` | 271 | Implementação dos hooks e utilitários de sync |
+| `scripts/` | 274 | Implementação dos hooks e utilitários de sync |
 | `prompts/` | 1 | Roteiros reutilizáveis meus |
 | `docs/` | 3 | `manual.md` (**como usar tudo**: o que é automático, o que acionar, atalhos, problemas comuns), `config-detalhes.md` (detalhes e histórico da config) e `rules-guide.md` (guia de instalação das regras do toolkit original) |
 | `contexts/` | 3 | Referência manual |

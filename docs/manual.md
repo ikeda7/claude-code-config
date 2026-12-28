@@ -90,7 +90,7 @@ Perfil `standard`. Os que mudam o comportamento:
 | Fim de cada resposta | `desktop-notify` | Notificação quando o agente termina; só funciona em macOS e WSL (no Windows nativo não faz nada) |
 | Antes de compactar | `pre-compact` | Salva um resumo da sessão antes do `/compact` |
 
-Hooks só de registro (não mudam nada): log de comandos e custo, captura de
+Hooks só de registro (não mudam nada): captura de
 eventos de governança (segredo detectado etc.), métricas de uso de
 ferramentas e skills, custo por sessão em `~/.claude/metrics/costs.jsonl`,
 gravação da sessão e observação para aprendizado contínuo.
@@ -227,7 +227,7 @@ escolhe a ferramenta. Os comandos servem para forçar uma ferramenta específica
 
 | Quero | Digito |
 |---|---|
-| Que o agente nunca mais faça X | `/hookify <descrição>` (vira hook que bloqueia) |
+| Que o agente nunca mais faça X | `/hookify <descrição>` (vira hook que bloqueia). O plugin está desligado: ligue antes em `/plugin` |
 | Transformar um padrão da sessão em skill | `/learn` |
 | Ver o que ele aprendeu sozinho | `/instinct-status`, depois `/evolve` e `/promote` |
 | Melhorar o `CLAUDE.md` do projeto | `/claude-md-management:revise-claude-md` |
@@ -388,7 +388,9 @@ novo" (`git -C /opt/claude-code-config pull` e o script).
 | Preferência nova sua | seção "Preferências do usuário" no `CLAUDE.md` |
 
 Os verificadores (`check-fluxo.js`, `check-ascii.js`) são os "testes" deste
-repo: os dois precisam passar antes de commitar.
+repo: os dois precisam passar antes de commitar. O GitHub Actions
+(`.github/workflows/checks.yml`) roda os dois em cada PR, mais o teste do
+`apply-shared.ps1` (`node --test scripts/sync/apply-shared.test.js`).
 
 ---
 
