@@ -39,7 +39,7 @@
         ]
       },
       {
-        "matcher": "*",
+        "matcher": "mcp__.*",
         "hooks": [
           {
             "type": "command",
@@ -104,7 +104,7 @@
     ],
     "PostToolUseFailure": [
       {
-        "matcher": "*",
+        "matcher": "mcp__.*",
         "hooks": [
           {
             "type": "command",
@@ -222,7 +222,7 @@
   "env": {
     "ECC_GATEGUARD": "off",
     "ECC_HOOK_PROFILE": "standard",
-    "ECC_DISABLED_HOOKS": "pre:bash:auto-tmux-dev",
+    "ECC_DISABLED_HOOKS": "pre:bash:auto-tmux-dev,post:bash:command-log-audit,post:bash:command-log-cost",
     "ECC_SESSION_START_CONTEXT": "off"
   },
   "model": "opus",
@@ -231,7 +231,7 @@
     "context-mode@context-mode": true,
     "claude-code-setup@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
-    "hookify@claude-plugins-official": true,
+    "hookify@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "jdtls-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,

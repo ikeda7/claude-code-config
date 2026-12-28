@@ -183,7 +183,7 @@ literal a substituir.
 |---|---|---|
 | `ECC_HOOK_PROFILE` | `standard` | Perfil padrão. Ativa format/typecheck no `Stop`, check de `console.log`, tracking de custo e sessão |
 | `ECC_GATEGUARD` | `off` | **Desliga o GateGuard** (ver abaixo) |
-| `ECC_DISABLED_HOOKS` | `pre:bash:auto-tmux-dev` | Desliga o `auto-tmux-dev` (ver abaixo) |
+| `ECC_DISABLED_HOOKS` | `pre:bash:auto-tmux-dev`, `post:bash:command-log-audit`, `post:bash:command-log-cost` | Desliga o `auto-tmux-dev` e o log de comandos (ver abaixo) |
 | `ECC_SESSION_START_CONTEXT` | `off` | Não injeta resumo da sessão anterior, instincts e learned skills no início (até 8 KB). A memória entre sessões fica com o `claude-mem`; o hook ainda grava as sessões. Para religar, remova a variável |
 
 Outro controle disponível, não usado no momento:
@@ -215,6 +215,12 @@ em conta Pro/Max e só chega depois da 1ª resposta da sessão.
   abrindo uma janela cmd separada. Efeito colateral: o log do dev server fica
   nessa janela e não é legível pelo agente. **Desligado** via
   `ECC_DISABLED_HOOKS` (2026-10-22). Para religar, remova o id dessa env var.
+- **`command-log-audit` e `command-log-cost`** — não bloqueiam; gravavam todo
+  comando Bash em texto puro em `bash-commands.log` e `cost-tracker.log`, sem
+  limite de tamanho, e um comando pode conter token ou senha. **Desligados** via
+  `ECC_DISABLED_HOOKS` (2026-12-27).
+- **`mcp-health-check`** — só age em ferramenta MCP; desde 2026-12-27 o matcher é
+  `mcp__.*`, para não subir um Node em toda ferramenta.
 - **`docs-sync-check`** (`stop:docs-sync-check`, customização própria) — só em
   repositório com `docs/` na raiz: se a resposta termina com código alterado e
   nenhum doc (`docs/**` ou `*.md`) alterado, bloqueia o `Stop` **uma vez** com
@@ -260,7 +266,7 @@ Via `settings.json` → `enabledPlugins`:
   `ctx_fetch_and_index` falha com `NODE_MODULE_VERSION` e o hook dele continua
   bloqueando o WebFetch.
 - Marketplace oficial `claude-plugins-official` (`anthropics/claude-plugins-official`):
-  `claude-code-setup`, `claude-md-management`, `hookify`, `security-guidance`,
+  `claude-code-setup`, `claude-md-management`, `security-guidance`,
   `jdtls-lsp`, `typescript-lsp`, `commit-commands`, `pr-review-toolkit`,
   `superpowers` e `claude-security` (estes dois a pedido do usuário em 2026-10-28).
   `superpowers` (de `obra/superpowers`, listado no marketplace oficial) injeta
@@ -270,7 +276,9 @@ Via `settings.json` → `enabledPlugins`:
   `/claude-security`; seus hooks chamam `sh` (Git Bash) e os helpers são Python,
   então precisa de `python3` 3.9+ no PATH (é o nome que ele chama; no Windows,
   o alias da Microsoft Store não serve). O `check-machine.js` confere.
-  `session-report` e `plugin-dev` ficam declarados como `false` (desligados em
+  `hookify` está desligado (`false`) desde 2026-12-27: subia um Python antes e
+  depois de cada ferramenta sem haver nenhuma regra criada. Para usar, troque
+  para `true`. `session-report` e `plugin-dev` ficam declarados como `false` (desligados em
   2026-10-28 para economizar contexto); para usar, troque para `true`.
 
 Declarar em `enabledPlugins` + `extraKnownMarketplaces` **não basta** na

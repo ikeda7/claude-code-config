@@ -37,11 +37,14 @@ if (Test-Path $Local) {
     Write-Output "Backup: $backupDir"
 }
 
+# Ler sempre com -Encoding UTF8: sem isso, o PowerShell 5.1 le UTF-8 sem BOM
+# como ANSI e cada execucao corrompe mais os acentos (apply-shared.test.js).
+#
 # ---- merge -----------------------------------------------------------------
-$sharedObj = Get-Content $Shared -Raw | ConvertFrom-Json
+$sharedObj = Get-Content $Shared -Raw -Encoding UTF8 | ConvertFrom-Json
 
 if (Test-Path $Local) {
-    $localObj = Get-Content $Local -Raw | ConvertFrom-Json
+    $localObj = Get-Content $Local -Raw -Encoding UTF8 | ConvertFrom-Json
 } else {
     $localObj = New-Object PSObject
 }
@@ -77,7 +80,7 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 # ---- verificacao -----------------------------------------------------------
 try {
-    $check = Get-Content $Local -Raw | ConvertFrom-Json
+    $check = Get-Content $Local -Raw -Encoding UTF8 | ConvertFrom-Json
 } catch {
     Write-Output "ERRO: settings.json ficou invalido."
     if ($backupDir) { Write-Output "Restaure de: $backupDir" }

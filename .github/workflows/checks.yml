@@ -1,0 +1,26 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # Windows: o apply-shared.ps1 e testado no PowerShell 5.1, onde ele roda.
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Encoding (BOM e ASCII nos .ps1)
+        run: node scripts/sync/check-ascii.js
+      - name: Catalogo do fluxo
+        run: node scripts/sync/check-fluxo.js
+      - name: Testes dos scripts de sync
+        run: node --test scripts/sync/apply-shared.test.js
