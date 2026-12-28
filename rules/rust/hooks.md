@@ -5,7 +5,7 @@ paths:
 ---
 # Rust Hooks
 
-> This file extends [common/hooks.md](../common/hooks.md) with Rust-specific content.
+> This file covers Rust-specific content.
 
 ## PostToolUse Hooks
 

@@ -1,5 +1,8 @@
 # Testing Requirements
 
+> Quanto testar depende do tamanho da tarefa: a tabela de
+> [fluxo-padrao.md](fluxo-padrao.md) vence. O que segue vale de "pequeno" para cima.
+
 ## Minimum Test Coverage: 80%
 
 Test Types (ALL required):

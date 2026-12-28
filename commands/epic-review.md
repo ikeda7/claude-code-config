@@ -19,5 +19,5 @@ What this does:
 
 Compatibility aliases:
 
-- `/review-pr`
+- `/pr-review-toolkit:review-pr`
 - `/code-review`

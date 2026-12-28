@@ -1,5 +1,9 @@
 # Code Review Standards
 
+> Quando revisar depende do tamanho da tarefa: a tabela de
+> [fluxo-padrao.md](fluxo-padrao.md) vence. Trivial não pede revisão; pequeno,
+> uma leitura do diff, sem agent.
+
 ## Purpose
 
 Code review ensures quality, security, and maintainability before code is merged. This rule defines when and how to conduct code reviews.

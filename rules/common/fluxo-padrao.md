@@ -20,6 +20,11 @@ Diga numa linha o **tipo** e o **tamanho**, para o usuário poder corrigir:
 
 ## 2. Fases
 
+**Esta tabela vence.** Quando `testing.md`, `code-review.md`, a descrição de um
+agent ("MUST BE USED") ou uma skill pedir algo "sempre", vale o que a tabela
+pede para o tamanho da tarefa. Só o pedido do usuário e as preferências do
+`CLAUDE.md` ficam acima dela.
+
 | # | Fase | Trivial | Pequeno | Médio | Grande |
 |---|---|---|---|---|---|
 | 1 | Entender (memória, mapa do código, docs da lib) | - | leve | sim | sim |
